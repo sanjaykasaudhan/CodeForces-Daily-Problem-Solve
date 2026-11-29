@@ -1,0 +1,15 @@
+🚀 Working backward to count strict right-to-left records is a clean trick—whether you are tracking monotonic trends in AI data streams or counting array operations!
+I just solved (B) Array Eversion from Technocup 2022 - Elimination Round 3. Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when an operation pushes elements outward based on a suffix ceiling, scanning in reverse lets you count every required move in a single pass. Here is how I solved this problem in pure O(N) time using a running right-side maximum! 💡   
+
+🔗Problem Link: https://lnkd.in/gtwPgTGV
+
+🛠️ The Approach
+Each operation selects elements strictly greater than the last element and appends them to the end of the array, shifting the earlier values left. Scanning from right to left reveals the exact number of elements that must be evicted because they exceed the largest value appearing after them.
+Fast I/O & Parsing: I loaded the input in one go using sys.stdin.read().split() and parsed each test case's array a via a list comprehension.
+Suffix Maximum Initialization: Since the rightmost element a[-1] has nothing after it, I initialized curr_max = a[-1] and ops = 0.
+Reverse Linear Scan: Iterating backward with for i in range(n - 2, -1, -1):, any element a[i] > curr_max cannot remain in place without being pushed past a larger suffix value—so I updated curr_max = a[i] and incremented ops += 1.
+Batch Output: I appended str(ops) for each test case to out and flushed everything at once using sys.stdout.write("\n".join(out) + "\n").   
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) per test case. Each element in a is inspected once during the reverse pass with constant-time comparisons and updates.
+Space/Memory Complexity: O(N) auxiliary space per test case to store the parsed list a and accumulate the formatted test-case outputs in out.
