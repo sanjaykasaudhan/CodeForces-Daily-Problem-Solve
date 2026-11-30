@@ -1,0 +1,14 @@
+🚀 Balancing extreme values to minimize squared error is a fundamental principle—whether you are regularizing variance in AI models or partitioning arrays!
+I just solved (C) Lunar New Year and Number Division from Codeforces Round 536 (Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces how convex functions like x^2 heavily penalize outliers—making extreme-value pairing the cleanest way to minimize total cost. Here is how I solved this partitioning problem with a greedy sort and a mirrored two-pointer sum! 💡
+
+🔗Problem Link: https://lnkd.in/gsZP6puH
+
+🛠️ The Approach The problem asks us to divide an array of n integers (where n is even) into groups of at least two elements to minimize the sum of the squares of each group's sum. Because squaring a sum amplifies large values, the optimal partition always uses groups of size 2, pairing the smallest remaining element with the largest.
+Fast I/O & Sorting: I loaded the input in one shot using sys.stdin.read().split(), parsed the array a via a list comprehension ([int(x) for x in input_data[1 : n + 1]]), and sorted it in-place with a.sort().
+Mirrored Extreme Pairing: Once sorted, the optimal pairs sit symmetrically at opposite ends of the array. I computed the midpoint half = n // 2 and iterated through range(half), pairing a[i] with its mirror element a[n - 1 - i].
+Squared Accumulation: For each balanced pair, I calculated s = a[i] + a[n - 1 - i] and accumulated its squared contribution via ans += s * s.
+Direct Output: Once all n / 2 pairs are processed, the minimized total is printed directly with print(ans).
+
+⏱️ Complexity Analysis
+Time Complexity: O(N \log N). Execution time is bounded by Python's Timsort (a.sort()), followed by a rapid O(N) mirrored sweep, running in 46 ms on Test #1.
+Space/Memory Complexity: O(N) to store the parsed array a, with strictly O(1) auxiliary space for the scalar trackers (ans, half, s), achieving an optimal 0 KB memory footprint on Test #1.
