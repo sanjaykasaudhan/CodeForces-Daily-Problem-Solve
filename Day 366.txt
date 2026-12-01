@@ -1,0 +1,14 @@
+🚀 Real-time buffer flushing is non-negotiable—whether you are streaming LLM tokens in production or handling interactive I/O in competitive programming!
+I just solved (A) Is it rated - 2 from April Fools Day Contest 2021. Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that batching isn't always the answer; when a system expects real-time responses, blocking on EOF will instantly deadlock your pipeline. Here is how I handled this interactive streaming problem cleanly in Python! 💡
+
+🔗Problem Link: https://lnkd.in/gb98x5gs
+
+🛠️ The Approach
+Unlike standard batch problems where sys.stdin.read().split() grabs everything at once, this interactive judge sends "Is it rated?" line by line and waits for an immediate "NO" before sending the next prompt.
+Streaming Line-by-Line I/O: Instead of reading the entire buffer upfront, I used a while True: loop with line = sys.stdin.readline() to process each incoming prompt dynamically.
+Clean EOF Termination: The moment the interactor closes the stream, readline() returns an empty string—trapped immediately via if not line: break for a graceful exit.
+Forced Buffer Flushing: Standard output is buffered by default, which causes an Idleness Limit Exceeded (ILE) error in interactive tasks. After confirming a non-empty prompt with if line.strip():, I responded immediately using print("NO", flush=True) to push the output straight to the judge.
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per interactive query (O(Q) total for Q prompts). Each line is read, stripped, and flushed in constant time, executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space. Only a single line buffer is held in memory at any given time, achieving a lightweight 24 KB memory footprint on the judge.
