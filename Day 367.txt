@@ -1,0 +1,15 @@
+🚀 Prioritizing the cheapest combinations first and sorting remaining inventory is a classic greedy strategy—whether you are allocating compute budgets in AI pipelines or serving distinct meal combos!
+I just solved (A) Fast Food Restaurant from Codeforces Round 622 (Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when you want to maximize distinct subsets from limited resources, you should always satisfy the smallest-cost combinations first before tackling multi-resource pairs. Here is how I solved this combinatorial allocation problem in pure O(1) time! 💡
+
+🔗Problem Link: https://lnkd.in/gDKGP36h
+
+🛠️ The Approach
+The problem gives us counts of three dish types (a, b, c) and asks for the maximum number of visitors we can serve, where every visitor must receive a unique non-empty subset of dishes.
+Fast I/O & Parsing: I pulled all testcase inputs into memory using sys.stdin.read().split() and extracted a, b, and c via index pointers.
+Greedy Single-Dish Allocation: The cheapest way to serve a visitor is with a single dish (size-1 subsets). I greedily served these first with three independent checks (if a > 0:, if b > 0:, if c > 0:), decrementing each available dish and incrementing ans += 1.
+Descending Inventory Sort: Before forming 2-dish combinations, it is critical to pair the most abundant dishes first so we don't prematurely starve a resource needed for later pairs. I normalized the remaining inventory in one line: x, y, z = sorted((a, b, c), reverse=True).
+Greedy Pair & Triple Allocation: With x >= y >= z, I greedily checked the largest pair first (if x > 0 and y > 0:), followed by the remaining pair combinations and the 3-dish subset, ensuring the maximum possible number of distinct subsets is reached.
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase. Sorting a fixed 3-element tuple (a, b, c) and running a constant number of conditional checks executes in strictly constant time.
+Space/Memory Complexity: O(1) auxiliary space per testcase, storing only the scalar counters (a, b, c, x, y, z, ans) before buffering the outputs in out.
