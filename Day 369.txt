@@ -1,0 +1,15 @@
+🚀 Computing massive polynomials directly is a guaranteed overflow trap—whether you are preventing numerical instability in AI models or checking the parity of a base-b number!
+I just solved (A) Parity from Codeforces Global Round 1. Balancing my AI engineering tasks at and M.Tech coursework at LPU constantly reinforces that modular arithmetic lets you strip away massive exponentiation and focus strictly on the invariant that matters. Here is how I solved this base-conversion parity problem in O(1) for even bases and O(K) for odd bases! 💡
+
+🔗Problem Link: https://lnkd.in/gf62HefB
+
+🛠️ The Approach
+The problem gives us a base b and k digits representing a huge number n = a_1 b^{k-1} + a_2 b^{k-2} + \dots + a_k, asking whether n is "even" or "odd". Computing b^{k-1} directly would blow up immediately, so we reduce everything modulo 2.
+Fast I/O & Parsing: I pulled the entire input into memory using sys.stdin.read().split() and extracted b = int(input_data[0]) and k = int(input_data[1]).
+Even Base Short-Circuit (O(1)): If b % 2 == 0, every term multiplied by b^p (p \ge 1) is automatically even and vanishes modulo 2. Only the final constant term a_k matters, so I grabbed it directly in one shot: parity = int(input_data[1 + k]) % 2.
+Odd Base Generator Sum (O(K)): If b is odd, every power b^p is also odd (b^p \equiv 1 \pmod 2). That means the parity of the entire number collapses to the parity of the sum of its digits, which I computed cleanly using a memory-efficient generator expression: parity = sum(int(x) for x in input_data[2 : 2 + k]) % 2.
+Direct Output: A single ternary expression flushes the verdict straight to standard output: print("even" if parity == 0 else "odd").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) when b is even, and O(K) when b is odd—completely bypassing exponentiation and executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(K) for the parsed input buffer and strictly O(1) auxiliary space thanks to the generator expression inside sum(), achieving an optimal 0 KB memory footprint on Test #1.
