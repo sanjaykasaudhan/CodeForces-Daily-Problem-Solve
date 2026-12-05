@@ -1,0 +1,14 @@
+🚀 Filtering a candidate space with a single lazy generator is the cleanest way to optimize resource selection—whether you are choosing optimal batch sizes in AI training or picking the best watering bucket!
+I just solved (A) Garden from Educational Codeforces Round 36 (Rated for Div. 2). Balancing my AI engineering tasks at and M.Tech coursework at LPU constantly reinforces that you don't need to sort or allocate intermediate filtered lists when you only care about a single optimal divisor. Here is how I solved this greedy divisibility problem in one crisp Pythonic line! 💡
+
+🔗Problem Link: https://lnkd.in/guhes-MY
+
+🛠️ The Approach
+The problem gives us a garden of length k and n buckets of different capacities, asking for the minimum number of hours needed to water the entire garden using a single bucket whose capacity evenly divides k. Since minimizing k // bucket is mathematically equivalent to maximizing the valid bucket size, we only need the largest divisor of k in the input.
+Fast I/O & Parsing: I pulled the entire input into memory using sys.stdin.read().split() and extracted n = int(input_data[0]) and k = int(input_data[1]).
+Filtered Generator Expression: Instead of building a separate list of valid divisors or sorting the bucket sizes, I combined filtering and maximum selection into a single streaming expression: best_bucket = max(int(x) for x in input_data[2 : 2 + n] if k % int(x) == 0).
+Exact Integer Output: Once the largest valid divisor is found, I computed the minimum hours using integer floor division and flushed it directly via print(k // best_bucket).
+
+⏱️ Complexity Analysis
+Time Complexity: O(N). The generator scans each of the n bucket sizes once with an O(1) modulo check, executing in a fast 31 ms across both Test #1 and Test #2.
+Space/Memory Complexity: O(1) auxiliary space beyond the parsed input buffer—because the generator expression evaluates elements lazily without allocating a filtered list, achieving an optimal 0 KB memory footprint on the judge.
