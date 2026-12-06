@@ -1,0 +1,15 @@
+🚀 Checking structural invariants with frequency maps is the cleanest way to validate string transformations—whether you are comparing bag-of-words distributions in NLP or verifying anagram-based puzzles!
+I just solved (A) Fraction and Six from Codeforces Round 1131 (Div. 3). Balancing my AI engineering tasks at and M.Tech coursework at LPU constantly reinforces that you don't need to sort strings in O(N \log N) when a simple length guard and a linear frequency-map comparison can resolve equivalence in O(N). Here is how I solved this string-matching problem in one crisp conditional! 💡
+
+🔗Problem Link: https://lnkd.in/gvBqGrNu
+
+🛠️ The Approach
+The problem gives us two strings p (of length n) and q (of length m), asking whether p can be rearranged to match q concatenated with "six".
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted n, m, p, and q using a sliding index pointer (idx += 4).
+O(1) Length Short-Circuit: Before allocating any frequency maps, I checked n == m + 3. If the lengths don't match, Python's and operator immediately short-circuits to "NO", skipping all character counting.
+Linear Frequency-Map Equivalence: Using Counter from collections, I verified character-by-character equivalence in one shot via Counter(p) == Counter(q + "six"), avoiding O(N \log N) sorting completely.
+Batch Output: Each testcase's "YES" or "NO" verdict is appended to out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N + M) per testcase (and O(1) whenever n != m + 3 short-circuits). Building and comparing the two Counter dictionaries runs in linear time, executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space for the Counter maps (bounded by the fixed alphabet size) alongside the output buffer, achieving a lightweight 68 KB memory footprint on Test #1.
