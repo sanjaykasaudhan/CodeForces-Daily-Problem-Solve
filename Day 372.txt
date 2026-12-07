@@ -1,0 +1,15 @@
+🚀 Breaking symmetry with a single sort is one of the cleanest tricks in the book—whether you are eliminating degenerate states in AI or turning a palindrome into a non-palindrome!
+I just solved (B) Letters Rearranging from Educational Codeforces Round 56 (Rated for Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that you don't need complex swap heuristics when a canonical ordering guarantees the right structural property. Here is how I solved this string-rearrangement puzzle with a simple sort and an O(1) boundary check! 💡
+
+🔗Problem Link: https://lnkd.in/g34ikJek
+
+🛠️ The Approach
+The problem gives us a string s and asks us to rearrange its letters so that it is not a palindrome—or output -1 if no such rearrangement exists.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split(), extracted t = int(input_data[0]), and iterated directly over range(1, t + 1).
+Canonical Sorting to Break Symmetry: Sorting the characters via sorted_s = sorted(s) groups all identical letters together, placing the lexicographically smallest character at the front (sorted_s[0]) and the largest at the end (sorted_s[-1]). If at least two distinct characters exist, sorted_s[0] != sorted_s[-1] is mathematically guaranteed—meaning the sorted string can never be a palindrome!
+O(1) Uniformity Check: Instead of building a set(s) to check if all characters are identical, sorting lets us verify it in constant time with if sorted_s[0] == sorted_s[-1]:—appending "-1" when every character is the same, and "".join(sorted_s) otherwise.
+Batch Output: All results are buffered in out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N \log N) per testcase, dominated by Python's Timsort (sorted(s)), followed by an O(1) endpoint check and O(N) string join—executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(N) auxiliary space per testcase to hold sorted_s and the output buffer, achieving an optimal 0 KB memory footprint on the judge.
