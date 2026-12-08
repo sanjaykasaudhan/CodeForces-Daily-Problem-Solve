@@ -1,0 +1,16 @@
+🚀 Pinpointing a hidden target in 2D space doesn't require searching the entire grid—just the right number of anchor points based on the grid's dimensionality!
+I just solved (A) Anti Light's Cell Guessing from Codeforces Global Round 17. Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that understanding the underlying geometry of a search space can collapse a complex grid problem into pure O(1) logic. Here is how I solved this Manhattan-distance localization puzzle in three clean branches! 💡
+
+🔗Problem Link: https://lnkd.in/gfjcxV2b
+
+🛠️ The Approach
+The problem gives us an n \times m grid and asks for the minimum number of cells we must query (receiving the Manhattan distance to a hidden cell) to uniquely identify the target.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted n and m using a sliding index pointer (idx += 2).
+0D Degenerate Case (n == 1 and m == 1): When the grid consists of a single cell, there is no uncertainty at all—we need "0" queries.
+1D Line Case (n == 1 or m == 1): On a single row or column, querying one endpoint gives a unique distance to every other cell, so "1" anchor is always sufficient.
+2D Grid Case (else): For any 2D grid (n > 1 and m > 1), querying just "2" adjacent corners (such as (1, 1) and (1, m)) uniquely determines both the row and column coordinates via Manhattan distance intersection.
+Batch Output: All testcase answers are buffered in out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Each query resolves in at most two constant-time conditional checks, executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
