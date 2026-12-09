@@ -1,0 +1,15 @@
+🚀 Encoding multi-criteria priority directly into sort keys is one of the cleanest ways to structure data—whether you are ranking stratified retrieval results in AI or layering duplicate elements in an array!
+I just solved (B) Fashionable Array from Codeforces Round 1123 (Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that instead of writing messy multi-pass grouping loops, you can often pack both your primary grouping key and secondary tie-breaker into a single tuple and let Timsort do the heavy lifting. Here is how I solved this frequency-layering problem in one clean O(N \log N) sort! 💡
+
+🔗Problem Link: https://lnkd.in/gkm6DZev
+
+🛠️ The Approach
+To arrange the array into distinct frequency layers—ordered by occurrence layer ascending, and by element value descending within each layer—we can tag every element with its running occurrence count on the fly.
+Fast I/O & Parsing: I pulled all testcase inputs into memory using sys.stdin.read().split() and tracked each testcase's array boundaries with a sliding index pointer idx.
+Dynamic Layer Tagging: Using counts = defaultdict(int), I scanned the n elements once. For each val, I incremented counts[val] += 1 to determine which layer that specific occurrence belongs to, then appended the composite tuple (counts[val], -val) to layers.
+Single-Pass Multi-Key Sort: Negating val inside the tuple lets a single layers.sort() call sort primarily by layer index in ascending order (counts[val]) and secondarily by value in descending order (-val)—without needing a custom lambda comparator!
+Generator Unpacking & Batch Output: I reconstructed the sorted sequence cleanly with " ".join(str(-neg_val) for _, neg_val in layers), buffered each testcase in out, and flushed everything in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N \log N) per testcase. Tagging elements with defaultdict(int) runs in O(N), and layers.sort() organizes all (layer, -val) tuples in O(N \log N) time.
+Space/Memory Complexity: O(N) auxiliary space per testcase to maintain the counts frequency map, the layers tuple list, and the output buffer.
