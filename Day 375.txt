@@ -1,0 +1,15 @@
+🚀 Relying on floating-point square roots for integer checks is a classic precision trap—whether you are debugging numerical stability in AI pipelines or filtering out perfect squares!
+I just solved (A) Perfect Squares from Codecraft-18 and Codeforces Round 458 (Div. 1 + Div. 2, combined). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that staying in exact integer arithmetic whenever possible eliminates both rounding bugs and unnecessary overhead. Here is how I solved this number-theory filtering problem in a single O(N) pass using math.isqrt()! 💡
+
+🔗Problem Link: https://lnkd.in/gfzhkdaa
+
+🛠️ The Approach
+The problem gives us an array of n integers (which can include negative numbers) and asks for the largest value that is not a perfect square.
+Fast I/O & Zero-Array Streaming: I pulled the input into memory using sys.stdin.read().split(), initialized a safe lower-bound sentinel ans = -10**7, and streamed directly through range(1, n + 1) without allocating an extra integer list.
+Negative Number Short-Circuit: Since negative integers can never be perfect squares in the real numbers, if x < 0: immediately bypasses the square-root calculation and checks if x > ans: directly.
+Exact Integer Square Root (math.isqrt): For non-negative values, instead of risking floating-point inaccuracy with math.sqrt(x) or x ** 0.5, I used Python's exact integer floor square root r = math.isqrt(x) and verified non-squares cleanly via if r * r != x and x > ans:.
+Direct Output: Once the single linear pass completes, the maximum non-square is printed directly with print(ans).
+
+⏱️ Complexity Analysis
+Time Complexity: O(N). Each element is evaluated once with an O(1) integer square root check, executing in 46 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space beyond the parsed input buffer—tracking only scalar variables (n, ans, x, r) and achieving a tiny 4 KB memory footprint on the judge.
