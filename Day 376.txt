@@ -1,0 +1,15 @@
+🚀 Sometimes the optimal strategy in a cyclic game isn't a complex mixed-strategy simulation—it's a single pure strategy repeated across every round!
+I just solved (B) Stakes and Shapes from Codeforces Round 1131 (Div. 3). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that before building an elaborate policy, you should always check if a simple dominant invariant guarantees a win. Here is how I solved this Rock-Paper-Scissors strategy problem in O(1) decision time! 💡
+
+🔗Problem Link: https://lnkd.in/gwrUqPNt
+
+🛠️ The Approach
+Given the opponent's counts of Rock (x), Scissors (y), and Paper (z) across n = x + y + z rounds, we want to output a sequence of moves that guarantees a non-negative net score. Because Rock-Paper-Scissors is cyclic, at least one of the three pure strategies—playing all "R", all "S", or all "P"—is mathematically guaranteed to win at least as many rounds as it loses.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted x, y, and z via a sliding index pointer (idx += 3), computing the total rounds n = x + y + z.
+O(1) Pure-Strategy Selection: Instead of tracking individual round states, I checked three clean dominance conditions: if y >= z, playing all Rock ("R") beats Scissors at least as often as it loses to Paper; else if z >= x, playing all Scissors ("S") dominates; otherwise, playing all Paper ("P") is guaranteed to hold.
+Pythonic String Multiplication: Once the winning move is chosen, Python's native string multiplication ("R" * n, "S" * n, "P" * n) constructs the entire n-character response in C-level speed.
+Batch Output: Each constructed string is appended to out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) for the decision logic and O(N) per testcase to materialize the output string of length n, executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(N) auxiliary space per testcase to hold the constructed string in the output buffer, achieving an optimal 0 KB memory footprint on Test #1.
