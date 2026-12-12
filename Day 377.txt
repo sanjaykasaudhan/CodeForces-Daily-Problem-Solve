@@ -1,0 +1,14 @@
+🚀 Maximizing a product under a fixed-sum constraint always comes down to balance—whether you are partitioning compute dimensions in AI or splitting an integer into two optimal halves!
+I just solved (A1) 15K4JR3B (Easy Version) from Codeforces Round 1132 (Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that before writing any search loop, a quick check of the underlying math often collapses the entire problem into a closed-form O(1) formula. Here is how I solved this product-maximization problem in three lines of integer arithmetic! 💡
+
+🔗Problem Link: https://lnkd.in/gvCnWh2b
+
+🛠️ The Approach
+To maximize the product a \times b subject to a + b = n, the AM-GM inequality (and the symmetry of the parabola x(n - x)) guarantees that the peak occurs when a and b are as close to equal as possible.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split(), extracted t = int(input_data[0]), and iterated directly over range(1, t + 1).
+Exact Integer Midpoint Split: For each n, I computed the two balanced halves in pure integer math using floor division: a = n // 2 and b = n - a. This cleanly handles both even and odd values of n without any conditional branches or floating-point rounding.
+Batch Output: Each testcase's maximized product str(a * b) is buffered in out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Each testcase requires only a floor division, a subtraction, and a multiplication, executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
