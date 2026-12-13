@@ -1,0 +1,15 @@
+🚀 Compressing duplicate elements before running pairwise checks is a massive speed multiplier—whether you are deduplicating feature vectors in AI pipelines or finding the largest divisible subset!
+I just solved (B) Rhythmic String from Educational Codeforces Round 196 (Rated for Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces two classic optimization habits: invert "minimum removals" into "maximum elements kept," and collapse duplicate values with a frequency map before doing any nested comparisons. Here is how I solved this divisibility problem cleanly in Python! 💡
+
+🔗Problem Link: https://lnkd.in/gbKHp7N4
+
+🛠️ The Approach
+Instead of tracking which elements to delete, we maximize the number of elements we can keep such that every kept element is a multiple of the smallest kept value g.
+Fast I/O & Parsing: I pulled all testcase inputs into memory using sys.stdin.read().split() and parsed each testcase's array a via a list comprehension ([int(x) for x in input_data[idx : idx + n]]).
+Frequency Compression: Rather than iterating over all n raw elements, I collapsed duplicates using freq = Counter(a) and extracted the sorted distinct values into unique_vals = sorted(freq.keys()) of length k.
+Divisibility Sweep on Unique Keys: For each candidate minimum value g = unique_vals[i], I initialized kept = freq[g] and scanned only the strictly larger unique values (for j in range(i + 1, k):). Whenever unique_vals[j] % g == 0, I added its full frequency freq[unique_vals[j]] to kept and tracked the global best in max_kept.
+Inverted Output: Once the maximum keepable subset is found, the minimum number of removals is simply n - max_kept, appended as a string to out for batch output.
+
+⏱️ Complexity Analysis
+Time Complexity: O(N + K^2) per testcase (where K \le N is the number of distinct elements). Building the Counter runs in $O(N)$, sorting unique keys takes O(K \log K), and the upper-triangular divisibility check runs in O(K^2)—significantly faster than O(N^2) whenever duplicates exist.
+Space/Memory Complexity: O(N) auxiliary space per testcase to hold the parsed list a, the Counter frequency map, unique_vals, and the output buffer.
