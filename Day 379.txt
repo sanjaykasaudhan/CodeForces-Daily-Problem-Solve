@@ -1,0 +1,14 @@
+🚀 Computing both the quotient and remainder in a single operation is peak Pythonic efficiency—whether you are chunking token streams into fixed-size context windows in AI or counting page turns in a notebook!
+I just solved (A) Death Note from Educational Codeforces Round 48 (Rated for Div. 2). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when you need both integer division and modulo on the same operands, Python's built-in divmod() eliminates redundant arithmetic and keeps streaming state updates ultra-clean. Here is how I solved this page-turning simulation in pure O(N) time! 💡
+
+🔗Problem Link: https://lnkd.in/gCnQBr7T
+
+🛠️ The Approach
+Each day, we write a_i names into a notebook where every page holds exactly m names, and we need to report how many pages are turned on each day. Instead of simulating individual names or maintaining a growing prefix sum, we only need to track the leftover names (rem) on the current page.
+Fast I/O & Zero-Array Streaming: I pulled the entire input into memory using sys.stdin.read().split(), extracted n and m, and streamed directly over range(2, 2 + n) without allocating an extra integer list.
+Single-Call divmod() State Update: I initialized rem = 0 to track how many slots are already filled on the current page. For each day's count, turns, rem = divmod(rem + int(input_data[i]), m) computes both the exact number of page turns (turns) and the new carryover remainder (rem) in one C-level call.
+Batch Output: Each day's turns value is appended to out as a string and flushed in one shot via sys.stdout.write(" ".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N). Each of the n days is processed in strictly O(1) time via a single divmod() call, executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(N) for the output buffer (and O(1) auxiliary state via rem), achieving an optimal 0 KB memory footprint on Test #1.
