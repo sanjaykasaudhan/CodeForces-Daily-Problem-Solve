@@ -1,0 +1,15 @@
+🚀 Splitting an interval problem at zero is one of the cleanest ways to collapse a range simulation into pure O(1) math—whether you are normalizing signed activations in AI models or evaluating symmetric integer ranges!
+I just solved Problem 2283A - 10 on Codeforces. Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that before simulating elements across a range [l, r], checking whether the interval crosses zero often reveals a closed-form cancellation invariant. Here is how I solved this interval problem in pure O(1) time per testcase! 💡
+
+🔗Problem Link: https://lnkd.in/gxWqVnaP
+
+🛠️ The Approach
+Given a range [l, r], the behavior depends entirely on whether the interval lies strictly on one side of zero or straddles the origin where positive and negative values cancel symmetrically.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted each l and r pair cleanly using a sliding index pointer (idx += 2).
+Same-Side Interval Case (l > 0 or r < 0): When the entire range lies strictly on the positive or negative side of zero, there is no sign-cancellation symmetry across the origin, so the result resolves directly to r - l.
+Zero-Crossing Symmetry Case (else): When l \le 0 \le r, symmetric pairs around zero cancel each other out, leaving only the unbalanced tail—captured in one clean line via max(0, abs(l + r) - 1).
+Batch Output: Each testcase result is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Every query resolves in a single conditional branch and basic integer arithmetic, executing in 62 ms on the judge.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, using 2608 KB of memory overall.
