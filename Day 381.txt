@@ -1,0 +1,15 @@
+🚀 Sometimes you don't need to build a complex structure from scratch—starting with a clean identity baseline and applying a single targeted swap is all it takes!
+I just solved Problem 2285A - 10 on Codeforces. Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that minimal perturbations to a known baseline are often the cleanest way to satisfy structural constraints. Here is how I solved this constructive permutation problem with a single O(1) swap! 💡
+
+🔗Problem Link: https://lnkd.in/gC8Qu__h
+
+🛠️ The Approach
+Instead of searching over permutations or building a custom pattern element by element, we can start from the standard identity permutation and fix the constraint with one local swap.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split(), extracted t = int(input_data[0]), and iterated directly over range(1, t + 1).
+Small-N Short-Circuit (n <= 3): For any n \le 3, no valid arrangement exists, so I immediately appended "-1" and skipped list allocation altogether.
+Identity Baseline & Single Swap: For n \ge 4, I initialized the base permutation with p = list(range(1, n + 1)) and executed a single Pythonic tuple swap: p[0], p[3] = p[3], p[0], cleanly swapping 1 and 4 in O(1) time.
+Batch Output: Each valid permutation is formatted with " ".join(map(str, p)), buffered in out, and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) per testcase to construct and format the output permutation (with O(1) constructive swap logic), executing in 62 ms on the judge.
+Space/Memory Complexity: O(N) auxiliary space per testcase to store the list p and output buffer, achieving a lightweight 12 KB memory footprint overall.
