@@ -1,0 +1,14 @@
+🚀 Finding an exact qualification cutoff doesn't require simulating every participant—just identifying the tightest lower bound across independent constraints!
+I just solved (B) Elimination from Codeforces Round 680 (Div. 2, based on Moscow Team Olympiad). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when a problem is governed by two overlapping threshold conditions, the optimal answer often collapses into a single max() expression. Here is how I solved this score-threshold problem in pure O(1) time! 💡
+
+🔗Problem Link: https://lnkd.in/gvbM4VBV
+
+🛠️ The Approach
+The problem gives us four score bounds (a, b, c, d) across two rounds of a competition and asks for the minimum possible 100th-place cutoff score. Since at least 100 participants must score at least a + b from the first constraint and at least 100 must score at least c + d from the second, the cutoff is tightly bounded by the larger of the two sums.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted a, b, c, and d cleanly using a sliding index pointer (idx += 4).
+O(1) Closed-Form Threshold: Instead of modeling individual competitor scores or simulating rankings, the entire problem resolves in one line of arithmetic: max(a + b, c + d).
+Batch Output: Each testcase result is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Each query requires only two additions and a single max() comparison, executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
