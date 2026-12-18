@@ -1,0 +1,15 @@
+🚀 Replacing O(N \log N) sorting with a fixed-size frequency array and a prefix-sum sweep is one of the cleanest ways to hit pure linear time—whether you are computing cumulative distribution thresholds in AI or maximizing a valid subset!
+I just solved (A) Subset Selecting from Codeforces Round 1129 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when values are bounded by n, a direct-indexed counting array paired with early-exit prefix checks beats sorting every single time. Here is how I solved this greedy threshold problem in pure O(N) time! 💡
+
+🔗Problem Link: https://lnkd.in/g75Btahg
+
+🛠️ The Approach
+To find the largest valid prefix value ans where every integer from 0 to v appears and the cumulative count of elements $\le v$ satisfies the threshold (v + 1) * k, we can track frequencies directly and sweep upward from 0.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted n and k using a sliding index pointer (idx += 2).
+O(N) Frequency Array: Instead of sorting the input array or paying dictionary hashing overhead, I allocated a flat counting list cnt = [0] * (n + 1) and tallied every element in a single linear pass.
+Early-Exit Prefix Sweep: Initializing pref = 0 and ans = 0, I iterated for v in range(n + 1):. If cnt[v] == 0, the contiguous chain breaks immediately; otherwise, I accumulated pref += cnt[v] and checked if pref < (v + 1) * k: break before advancing ans = v + 1.
+Batch Output: Each testcase's ans is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) per testcase. Tallying into cnt takes O(N), and the upward prefix sweep visits each value at most once with O(1) arithmetic and early break termination.
+Space/Memory Complexity: O(N) auxiliary space per testcase to maintain the frequency array cnt of size n + 1 and the output buffer.
