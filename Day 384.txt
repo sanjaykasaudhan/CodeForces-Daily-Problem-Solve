@@ -1,0 +1,15 @@
+🚀 Checking only half the neighbors and saturating every empty cell is the cleanest way to solve a grid-barrier problem—whether you are designing defensive guardrails in AI systems or protecting sheep from wolves!
+I just solved (A) Protect Sheep from Codeforces Round 470 (rated, Div. 2, based on VK Cup 2018 Round 1) (with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when a problem doesn't ask you to minimize resources, you should skip complex pathfinding and go straight for the simplest guaranteed invariant. Here is how I solved this 2D grid problem cleanly in pure O(R \cdot C) time! 💡
+
+🔗Problem Link: https://lnkd.in/gUd-Qsnf
+
+🛠️ The Approach
+The problem gives us an R \times C pasture containing sheep ('S'), wolves ('W'), and empty cells ('.'), asking whether we can place dogs ('D') on empty cells so no wolf can reach a sheep. Because there is no limit on how many dogs we can place, the only impossible case is when a wolf and a sheep are already orthogonally adjacent.
+Fast I/O & Grid Slicing: I pulled the entire input into memory using sys.stdin.read().split(), extracted R and C, and sliced the rows directly into grid = input_data[2 : 2 + R].
+Half-Neighbor Adjacency Sweep: Instead of checking all 4 directions for every cell, I skipped empty cells (if cell == '.': continue) and checked only the right (row[c + 1]) and down (grid[r + 1][c]) neighbors. Because adjacency is symmetric, this covers every orthogonal edge exactly once—immediately printing "No" and returning early if any 'S'–'W' pair touches.
+Greedy Dog Saturation: Once the grid passes the adjacency check, we don't need BFS or minimal cut logic. Filling every empty cell with a dog via a list comprehension—out = ["Yes"] + [row.replace('.', 'D') for row in grid]—guarantees complete protection at C-level string speed.
+Batch Output: The verdict and updated grid are flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(R \cdot C). Each cell is inspected once with at most two neighbor checks, followed by a single linear .replace('.', 'D') pass across all rows.
+Space/Memory Complexity: O(R \cdot C) to store the grid and the formatted output buffer, with O(1) auxiliary state during the adjacency scan.
