@@ -1,0 +1,15 @@
+🚀 Replacing a 2D grid expansion simulation with two simple distance bounds is pure geometric elegance—whether you are checking feasibility regions in AI optimization or verifying target reachability on an infinite plane!
+I just solved (B) Expansion Plan 2 from Codeforces Round 1066 (Div. 1 + Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that folding a symmetric search space into the first quadrant and checking analytical bounds beats simulating step-by-step expansion every single time. Here is how I solved this 2D reachability problem cleanly in Python! 💡
+
+🔗Problem Link: https://lnkd.in/gqmXf4Uu
+
+🛠️ The Approach
+Instead of simulating how an expanding region grows across n steps of 4-directional ('4') and 8-directional ('8') moves, we can characterize the exact reachable shape using Chebyshev (L_\infty) and Manhattan (L_1) distance inequalities.
+Fast I/O & Quadrant Symmetry: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and folded the target coordinates into the first quadrant right at parse time via x = abs(int(input_data[idx + 1])) and y = abs(int(input_data[idx + 2])), cutting out all sign-based edge cases.
+C-Level Diagonal Counting: Each '8' step expands the reachable diamond's Manhattan radius by an extra unit along the diagonals. I tallied these in one C-speed pass using c8 = s.count('8').
+O(1) Analytical Reachability Check: A target (x, y) is reachable if and only if it stays within the bounding box (x <= n and y <= n) and within the expanded Manhattan diamond (x + y <= n + c8). One crisp if statement resolves the entire geometry.
+Batch Output: Each testcase's "YES" or "NO" verdict is appended to out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) per testcase, dominated by the linear C-level s.count('8') scan, followed by an O(1) geometric bound check—executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
