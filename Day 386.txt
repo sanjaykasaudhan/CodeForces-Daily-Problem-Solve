@@ -1,0 +1,15 @@
+🚀 Solving a linear Diophantine equation doesn't always require dynamic programming or nested loops—sometimes number theory hands you a tiny finite set of exceptions and turns the entire problem into an O(1) lookup!
+I just solved (A) Hungry Student Problem from Educational Codeforces Round 34 (Rated for Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when you recognize a classic mathematical bound—like the Frobenius Coin Problem—you can replace brute-force search with a constant-time hash lookup. Here is how I solved this coin-change reachability puzzle cleanly in Python! 💡
+
+🔗Problem Link: https://lnkd.in/gaDuHHfe
+
+🛠️ The Approach
+The problem asks whether a student can buy exactly x chicken chunks using only small portions of 3 and large portions of 7. By the Frobenius Coin Problem (Chicken McNugget Theorem), for two coprime integers a = 3 and b = 7, the largest unreachable number is a \cdot b - a - b = 3 \times 7 - 3 - 7 = 11. That means every integer \ge 12 is guaranteed to be possible, leaving only a tiny, fixed set of unreachable values.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split(), extracted n = int(input_data[0]), and streamed directly over range(1, n + 1).
+Precomputed Exception Set: Instead of running a DP table or checking 3a + 7b = x in a loop for every query, I hardcoded the exact 6 unreachable integers into a Python set: impossible = {1, 2, 4, 5, 8, 11}.
+O(1) Membership Check: For each query x, a single ternary hash lookup—"NO" if x in impossible else "YES"—resolves the answer instantaneously.
+Batch Output: Each verdict is buffered in out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per query (O(N) total). Set membership lookup in Python runs in average O(1) time, executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space for the 6-element impossible set (plus O(N) for the input and output buffers), achieving a lightweight 16 KB memory footprint on the judge.
