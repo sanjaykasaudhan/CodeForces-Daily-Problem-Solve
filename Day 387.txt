@@ -1,0 +1,14 @@
+🚀 Guaranteeing a worst-case outcome doesn't require simulating probabilities—just applying the Pigeonhole Principle to isolate the bottleneck!
+I just solved (A) Stickers and Toys from Educational Codeforces Round 67 (Rated for Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when you need a 100% guarantee across overlapping sets, analyzing the adversarial worst case often collapses the entire problem into a single O(1) formula. Here is how I solved this combinatorics puzzle in one crisp line of arithmetic! 💡
+
+🔗Problem Link: https://lnkd.in/g_p_5eh6
+
+🛠️ The Approach
+The problem gives us n Kinder Surprise eggs containing s stickers and t toys (where every egg has a sticker, a toy, or both), asking for the minimum number of eggs we must buy to guarantee getting at least one sticker and at least one toy.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted n, s, and t cleanly using a sliding index pointer (idx += 3).
+O(1) Pigeonhole Formula: In the worst case, you could pick every single egg that is missing the scarcer item—which is n - s eggs without a sticker or n - t eggs without a toy. The larger of those two worst-case runs is max(n - s, n - t), which simplifies algebraically to n - min(s, t). Buying just one more egg guarantees both items, giving the exact closed-form expression: n - min(s, t) + 1.
+Batch Output: Each testcase's result is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Every query resolves in a single min() comparison and two integer operations, executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
