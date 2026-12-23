@@ -1,0 +1,15 @@
+🚀 Computing the uncovered portion of a path doesn't require stepping through coordinates—just normalizing the endpoints and subtracting a single 1D interval intersection!
+I just solved (A) Temporarily unavailable from Codeforces Round 610 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that reducing spatial coverage problems to clean interval arithmetic eliminates branching edge cases and keeps runtime strictly O(1). Here is how I solved this 1D coverage problem in just a few lines of Python! 💡
+
+🔗Problem Link: https://lnkd.in/gc5zpEfV
+
+🛠️ The Approach
+The problem asks for the amount of time a traveler moving from a to b spends outside a base station's coverage interval [c - r, c + r]. Instead of splitting into separate cases for partial overlap, full containment, or disjoint intervals, we can compute the exact intersection in one unified formula.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted a, b, c, and r cleanly using a sliding index pointer (idx += 4).
+Direction Normalization: Since the traveler can move either left or right, a quick Pythonic tuple swap (if a > b: a, b = b, a) guarantees a <= b so the journey is always represented as a standard interval [a, b].
+Unified O(1) Interval Intersection: The overlap between [a, b] and [c - r, c + r] is bounded by overlap_left = max(a, c - r) and overlap_right = min(b, c + r). Clamping with covered = max(0, overlap_right - overlap_left) handles disjoint intervals automatically without a single extra if statement.
+Complementary Subtraction & Batch Output: Subtracting the covered segment from the total distance ((b - a) - covered) yields the exact uncovered time, buffered in out and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Every query resolves in a handful of constant-time min/max comparisons and integer subtractions.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, keeping memory overhead minimal.
