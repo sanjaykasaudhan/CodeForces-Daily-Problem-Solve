@@ -1,0 +1,15 @@
+🚀 Computing Euclidean distances with math.hypot() instead of manual squaring is a subtle habit that pays off—whether you are calculating L2 norms in AI embeddings or dispatching the fastest nearby taxi!
+I just solved (A) Beru-taxi from Codeforces Round 367 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that using Python's built-in numerically stable math functions and streaming the minimum on the fly keeps geometry code both clean and fast. Here is how I solved this 2D arrival-time problem in pure O(N) time! 💡
+
+🔗Problem Link: https://lnkd.in/gCBARbj8
+
+🛠️ The Approach
+The problem gives us Vasiliy's coordinates (a, b) and n taxis—each with its own position (x, y) and speed v—asking for the minimum time any taxi needs to reach him.
+Fast I/O & Parsing: I pulled the entire input into memory using sys.stdin.read().split(), extracted (a, b) and n, and iterated through the n taxis cleanly with a sliding index pointer (idx += 3).
+Numerically Stable Distance (math.hypot): Rather than writing math.sqrt((x - a) ** 2 + (y - b) ** 2), I used Python's C-optimized math.hypot(x - a, y - b) / v. It is cleaner, avoids intermediate overflow/underflow, and computes the exact Euclidean arrival time in one call.
+Zero-List Streaming Minimum: I initialized min_time = math.inf and updated it on the fly (if t < min_time: min_time = t), avoiding the overhead of storing all n arrival times in a list just to call min() at the end.
+High-Precision Output: Finally, I formatted the result to 12 decimal places via print(f"{min_time:.12f}") to comfortably satisfy the judge's floating-point tolerance.
+
+⏱️ Complexity Analysis
+Time Complexity: O(N). Each of the n taxis is evaluated in strictly O(1) time via a single math.hypot() division and comparison, executing in a lightning-fast 15 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space beyond the parsed input buffer—tracking only scalar variables (min_time, x, y, v, t) and achieving an optimal 0 KB memory footprint on the judge.
