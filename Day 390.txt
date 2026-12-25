@@ -1,0 +1,15 @@
+🚀 Minimizing pairwise collisions always comes down to balanced partitioning—whether you are sharding hash buckets in distributed AI systems or splitting students across two classrooms!
+I just solved (A) Silent Classroom from Codeforces Round 561 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when a cost function is quadratic—like counting conflicting pairs—splitting every group as evenly as possible is mathematically optimal. Here is how I solved this combinatorics problem in pure $O(N)$ time! 💡
+
+🔗Problem Link: https://lnkd.in/g7Bkuk58
+
+🛠️ The Approach
+The problem gives us n student names and asks us to split them between two classrooms to minimize the number of "chatty pairs"—pairs of students in the same classroom whose names start with the same letter.
+Fast I/O & Generator-Based Counting: I pulled all inputs instantly into memory using sys.stdin.read().split() and tallied the first letter of each name in one memory-efficient pass via a generator expression: counts = Counter(input_data[i][0] for i in range(1, n + 1)).
+Balanced Half-Split: Because the number of pairs \binom{a}{2} + \binom{b}{2} is minimized when a and b are as close to equal as possible, I split each letter's count c using exact integer division: a = c // 2 and b = c - a.
+Closed-Form Pair Summation: For each letter group, I accumulated the exact number of same-room pairs directly in integer arithmetic via ans += a * (a - 1) // 2 + b * (b - 1) // 2, without any simulations or nested loops.
+Direct Output: Once all distinct starting letters are processed, the minimum number of chatty pairs is printed directly with print(ans).
+
+⏱️ Complexity Analysis
+Time Complexity: O(N). Extracting the first character of each name into Counter runs in linear time, and the combinatorics loop runs at most 26 times (once per English letter) in O(1) time—executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space for the counts dictionary (bounded by the 26-letter alphabet) beyond the parsed input buffer, achieving a lightweight 108 KB memory footprint on the judge.
