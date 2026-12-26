@@ -1,0 +1,14 @@
+🚀 When you only need the top two elements, sorting the entire array is wasted work—whether you are selecting the top-2 logits in an AI model or checking if all the soda fits in two cans!
+I just solved (A) Greed from Codeforces Round 446 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that replacing an unnecessary O(N \log N) sort with a single-pass O(N) top-k tracker is one of the easiest performance wins in Python. Here is how I solved this capacity-check problem in pure linear time! 💡
+
+🔗Problem Link: https://lnkd.in/g8QAgJmY
+
+🛠️ The Approach
+The problem gives us n cans of cola, each with a remaining volume and a maximum capacity, and asks whether all the cola can be poured into just two cans. Naturally, we only need to compare the total remaining cola against the sum of the two largest capacities.
+Fast I/O & C-Level Summation: I pulled the entire input into memory using sys.stdin.read().split(), extracted n, and computed the total volume in one C-speed pass via total_cola = sum(map(int, input_data[1 : 1 + n])).
+Single-Pass O(N) Top-2 Tracking: Instead of allocating a capacity list and sorting it in O(N \log N), I maintained just two scalar trackers (max1 = 0, max2 = 0) while streaming through range(1 + n, 1 + 2 * n). Whenever cap >= max1, I shifted max1 down to max2 and updated max1 = cap; otherwise, elif cap > max2: updated the runner-up cleanly.
+Direct Ternary Output: Once the linear scan finishes, a single check—print("YES" if total_cola <= max1 + max2 else "NO")—resolves the entire problem.
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) Both the sum(map(...)) accumulation and the top-2 capacity sweep run in strictly linear time, executing in a blazing 0 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space beyond the parsed input buffer—tracking only total_cola, max1, and max2 to achieve a tiny 8 KB memory footprint on the judge.
