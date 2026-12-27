@@ -1,0 +1,14 @@
+🚀 Managing a rate-limited buffer with an early exit is a classic systems pattern—whether you are throttling API token buckets in AI pipelines or distributing candies under a strict daily cap!
+I just solved (A) Arya and Bran from Codeforces Round 428 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that simulating a capped transfer loop directly in scalar state—without allocating intermediate arrays—keeps both code and memory ultra-clean. Here is how I solved this greedy rate-limiting problem in pure O(N) time! 💡
+
+🔗Problem Link: https://lnkd.in/gRRjGecv
+
+🛠️ The Approach
+Each day, Arya collects a_i candies into her stash (saved) and can give Bran at most 8 candies per day. We need to find the earliest day i on which Bran has received at least k candies—or output -1 if it's impossible within n days.
+Fast I/O & Zero-Array Streaming: I pulled the entire input into memory using sys.stdin.read().split(), extracted n and k, and streamed directly through the 1-indexed days via for i in range(1, n + 1): using int(input_data[i + 1])—completely avoiding an extra integer list.
+Rate-Limited Greedy Transfer: Maintaining just two scalar counters (saved = 0 and given = 0), each day adds the new candies to saved, caps the transfer with give = min(saved, 8), and updates both balances (saved -= give, given += give).
+Early-Exit Threshold Check: As soon as given >= k, the function immediately prints the current day i and returns early, skipping any remaining days; if the loop finishes without hitting k, it falls through to print(-1).
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) in the worst case (and even faster whenever given >= k triggers an early return), with strictly O(1) arithmetic per day—executing in 46 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space beyond the parsed input buffer, tracking only scalar variables (saved, given, give) and achieving a tiny 8 KB memory footprint on the judge.
