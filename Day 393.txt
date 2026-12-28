@@ -1,0 +1,14 @@
+🚀 Generating every possible string just to deduplicate them in a set is wasted compute—whether you are counting distinct token augmentations in NLP or inserting a single character into a photobook!
+I just solved (A) Kyoya and Photobooks from Codeforces Round 309 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when you can count the exact number of collisions analytically, you can skip brute-force generation altogether and jump straight to an O(1) formula. Here is how I solved this combinatorics problem in a single line of arithmetic! 💡
+
+🔗Problem Link: https://lnkd.in/g4MFh66W
+
+🛠️ The Approach
+The problem gives us a string s of lowercase English letters and asks how many distinct strings can be formed by inserting one lowercase letter (a–z) at any position (before, between, or after existing characters).
+Fast I/O & Parsing: I pulled the input into memory using sys.stdin.read().split() and extracted s = input_data[0].
+Analytical Deduplication (O(1) Formula): There are len(s) + 1 insertion slots and 26 possible letters, giving 26 * (len(s) + 1) total insertions. However, for every character already in s, inserting that same letter immediately before it or immediately after it produces the exact same string—creating exactly len(s) duplicate pairs. Subtracting those overlaps simplifies cleanly to 26 * (len(s) + 1) - len(s) = 25 * len(s) + 26.
+Direct Output: Instead of slicing strings and storing them in a set(), a single print(25 * len(s) + 26) flushes the exact answer immediately.
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) after reading the input string (len(s) is an O(1) attribute lookup in Python), executing in a blazing 0 ms on Test #1 and 31 ms on Test #2.
+Space/Memory Complexity: O(1) auxiliary space beyond the input buffer—eliminating any intermediate string allocations or hash sets and achieving an optimal 0 KB memory footprint on the judge.
