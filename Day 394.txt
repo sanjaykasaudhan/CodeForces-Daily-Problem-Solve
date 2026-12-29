@@ -1,0 +1,14 @@
+🚀 Tracking adjacent state transitions in a single streaming pass is the cleanest way to avoid unnecessary array allocations—whether you are detecting anomalous jumps in AI time-series data or counting divisible adjacent differences!
+I just solved (B) Everything Everywhere from Codeforces Round 1095 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when a problem only depends on consecutive elements, you never need to slice or store the full sequence—just maintain a single prev pointer and stream straight through. Here is how I solved this adjacent-divisibility problem in pure O(N) time! 💡
+
+🔗Problem Link: https://lnkd.in/gAeUpd-4
+
+🛠️ The Approach
+To count how many adjacent pairs (prev, curr) in each testcase satisfy the condition that curr is evenly divisible by their absolute difference d = abs(curr - prev), we can evaluate every transition on the fly.
+Fast I/O & Sliding Pointer: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and navigated each testcase's array directly via a sliding index pointer (idx += 1, then idx += n after the inner loop), avoiding any intermediate list slicing.
+Zero-Array Adjacent Streaming: I initialized prev = int(input_data[idx]) and count = 0, then looped directly over range(idx + 1, idx + n). On each step, I computed d = abs(curr - prev), incremented count += 1 whenever curr % d == 0, and shifted prev = curr.
+Batch Output: Each testcase's count is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) per testcase. Every element is visited once with strictly O(1) arithmetic (abs() and %).
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, tracking only scalar state (prev, curr, d, count).
