@@ -1,0 +1,14 @@
+🚀 Filtering a stream with a modular constraint while tracking the minimum in a single pass is the cleanest way to avoid extra allocations—whether you are selecting valid candidate checkpoints in AI pipelines or finding the best unlockable locker!
+I just solved (A) Keys and Lockers from Codeforces Round 1140 (Div. 3) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when you only need the smallest valid element matching a condition, you don't need to filter into a new list or sort—just stream directly with a clean sentinel. Here is how I solved this modular filtering problem in pure O(N) time! 💡
+
+🔗Problem Link: https://lnkd.in/gvkGcn3s
+
+🛠️ The Approach
+To find the smallest valid locker number in each testcase that satisfies locker % 3 != 2 (or return -1 if none exists), we can combine the modulo filter and minimum tracking into one zero-allocation loop.
+Fast I/O & Sliding Pointer: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and stepped cleanly through each testcase's n elements using a sliding index pointer (idx += 1, then idx += n), avoiding any intermediate list slicing.
+Sentinel-Driven Streaming Minimum: I initialized ans = -1 as both the default fallback and the "uninitialized" sentinel. Inside for j in range(idx, idx + n):, a single conditional—if locker % 3 != 2 and (ans == -1 or locker < ans):—simultaneously filters out invalid lockers and updates the running minimum.
+Batch Output: Each testcase's ans is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(N) per testcase. Every locker is inspected once with strictly $O(1)$ modulo and comparison operations, executing in a fast 31 ms on Test #1.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
