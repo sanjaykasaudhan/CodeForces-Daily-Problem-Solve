@@ -1,0 +1,14 @@
+🚀 Partitioning sorted elements into distinct structural buckets in a single linear pass is a clean way to maximize dual-sided visibility—whether you are balancing bidirectional context in AI models or arranging books on a shelf!
+I just solved (C) Books on a Shelf from Codeforces Round 1134 (Div. 4) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that once an array is sorted, you don't need a hash map to group duplicates—a simple prev and cnt tracker lets you route elements cleanly on the fly. Here is how I solved this constructive arrangement problem in O(N \log N) time! 💡
+
+🔗Problem Link: https://lnkd.in/gg57B5nd
+
+🛠️ The Approach
+To arrange the books so as many distinct heights as possible are visible from both the left and right ends of the shelf, we want a strictly increasing slope on the left, a strictly decreasing slope on the right, and any excess duplicates tucked safely in the middle.
+Fast I/O & Sorting: I pulled all testcase inputs instantly into memory using sys.stdin.read().split(), parsed each testcase's heights via h = list(map(int, input_data[idx : idx + n])) with a sliding index pointer idx, and sorted h in place with h.sort().
+Three-Bucket Partitioning (left, right, mid): Rather than building a Counter dictionary, sorting h guarantees identical heights are contiguous. Using just two scalar trackers (prev = -1, cnt = 0), I swept through h once.
+Greedy Duplicate Routing: The first occurrence of every height (x != prev) is appended to left to build the strictly increasing left edge, the second occurrence (cnt == 2) is appended to right to mirror the visible profile from the opposite side, and any extra duplicates (cnt > 2) are routed into mid so they never obstruct either end.
+
+⏱️ Complexity Analysis
+Time Complexity: O(N \log N) per testcase, dominated by Python's Timsort (h.sort()), followed by a single O(N) linear pass to partition elements into left, right, and mid.
+Space/Memory Complexity: O(N) auxiliary space per testcase to store the sorted list h and the three partition lists (left, right, mid).
