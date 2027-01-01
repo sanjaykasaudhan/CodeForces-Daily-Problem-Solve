@@ -1,0 +1,16 @@
+🚀 Inverting a quadratic progression with exact integer square roots beats binary search and eliminates floating-point drift—whether you are computing exact learning-rate schedule steps in AI or minimizing turns in a duel!
+I just solved (A) Youmu Konpaku and the Duel from Codeforces Round 1136 (Div. 2) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when a problem scales quadratically, Python's math.isqrt() lets you jump straight to the exact cycle in O(1) time with zero floating-point precision errors. Here is how I solved this math optimization cleanly in Python! 💡
+
+🔗Problem Link: https://lnkd.in/gfBEYyyG
+
+🛠️ The Approach
+Instead of simulating turn-by-turn growth or running a binary search over the answer, we can solve the quadratic sum directly in pure integer arithmetic.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split(), extracted t = int(input_data[0]), and iterated directly over range(1, t + 1).
+Exact Integer Quadratic Inversion (math.isqrt): Each complete 3-turn cycle contributes $3 \cdot \frac{q(q + 1)}{2}$ in total. Rather than risking float inaccuracy with math.sqrt(), I used q = (math.isqrt(24 * x - 3) - 3) // 6 to find the exact number of full cycles in $O(1)$ time.
+Remainder & Integer Ceiling Division: Subtracting the full-cycle sum gives rem = x - 3 * q * (q + 1) // 2. From there, r = (rem + q) // (q + 1) computes $\lceil \text{rem} / (q + 1) \rceil$ purely in integer arithmetic to determine the remaining turns, yielding 3 * q + r.
+Batch Output: Each testcase's result is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Every query resolves in a single math.isqrt() call and basic integer arithmetic, executing in a lightning-fast 15 ms on Test #1.
+
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers, achieving an optimal 0 KB memory footprint on the judge.
