@@ -1,0 +1,15 @@
+🚀 Jumping straight to the first collision with integer ceiling division beats simulating a periodic schedule step by step—whether you are handling maintenance-window deferrals in AI pipelines or computing a quiet-hour alarm!
+I just solved (A) Quiet-Hour Alarm from Codeforces Round 1143 (Div. 3) (complete with Codeforces' festive "Happy New Year!" verdict). Balancing my AI engineering tasks and M.Tech coursework at LPU constantly reinforces that when a periodic event intersects a blocked interval, you don't need a while loop to step through time—a single ceiling division and one conditional branch resolve the entire schedule in O(1) time. Here is how I solved this interval-scheduling problem cleanly in Python! 💡
+
+🔗Problem Link: https://lnkd.in/gRT5txyJ
+
+🛠️ The Approach
+Instead of simulating alarms one by one starting at a with step d until the k-th ring, we can jump directly to the first alarm that reaches the quiet-hour window [l, r] and check whether it gets deferred.
+Fast I/O & Parsing: I pulled all testcase inputs instantly into memory using sys.stdin.read().split() and extracted a, d, l, r, and k cleanly using a sliding index pointer (idx += 5).
+Exact Integer Ceiling Jump: To find how many steps m it takes to reach or pass l, I used pure integer ceiling division: m = (l - a + d - 1) // d if a < l else 0, then computed that alarm's exact timestamp s = a + m * d.
+Single-Branch Interception Check: If m < k and s <= r, the quiet-hour window actually intercepts the schedule before the k-th alarm, shifting that ring to r + 1 and placing the k-th alarm at ans = r + 1 + (k - 1 - m) * d. Otherwise, the quiet hours never interfere, and the answer stays on the original arithmetic progression: ans = a + (k - 1) * d.
+Batch Output: Each testcase's ans is appended to out as a string and flushed in one shot via sys.stdout.write("\n".join(out) + "\n").
+
+⏱️ Complexity Analysis
+Time Complexity: O(1) per testcase (O(T) total). Every query resolves in a handful of constant-time integer operations with zero loops over k.
+Space/Memory Complexity: O(1) auxiliary space per testcase beyond the parsed input and output buffers.
